@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap');
+/* Shared palette, typography, and spacing for the page. */
+:root{color-scheme:light;--ink:#27142e;--muted:#4b3650;--purple:#672269;--section-space:clamp(32px,4.4vw,54px);--panel-padding:clamp(16px,3vw,34px);--paper:#fffafd;--round:Quicksand,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-size:17px;line-height:1.5}
+img{display:block;max-width:100%;object-fit:contain}
+a{color:var(--purple);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #28638d;outline-offset:5px}
+p,h1,h2,h3{margin:0}
+h1,h2,h3,.brand{font-family:var(--round);font-weight:700;line-height:1.12}
+/* Keep page content centered with consistent side margins. */
+.shell{width:min(1180px,calc(100% - 72px));margin-inline:auto}
+.masthead,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:21px;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:24px}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+/* Share the patterned background between the hero and directory heading. */
+.hero,.directory .section-intro{
+  background:
+    radial-gradient(ellipse at 30% 50%,#fff4fcad 0%,#fff4fc45 48%,transparent 76%),
+    url("paw-pattern.svg") left top / 360px 216px repeat,
+    linear-gradient(115deg,#ffe5f5,#f5e6fb 58%,#e7e1ff);
+}
+.hero{overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;min-height:460px;gap:clamp(22px,3.6vw,54px);padding-block:clamp(40px,5vw,68px)}
+.eyebrow{color:var(--purple);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:15px}
+h1{font-size:clamp(42px,5.1vw,72px);letter-spacing:-.065em}
+h1 span{color:var(--purple)}
+.hero-paw{display:inline-block;width:.48em;height:.48em;color:var(--purple);vertical-align:.08em;transform:rotate(12deg)}
+.hero-copy>p:not(.eyebrow){color:var(--muted);max-width:500px;margin:18px 0 22px;font-size:19px}
+.button{display:inline-flex;align-items:center;min-height:44px;max-width:100%;gap:16px;background:var(--purple);color:white;padding:13px 21px;border-radius:999px;text-decoration:none;font-weight:600}
+.button:hover{background:#491749}
+.hero-art{position:relative;display:grid;place-items:center;min-width:0}
+.hero-art img{width:min(100%,360px);height:auto;filter:drop-shadow(0 10px 0 #83348119)}
+.breed{padding-top:var(--section-space)}
+.directory{padding-block:var(--section-space)}
+.directory .section-intro{text-align:center;padding:clamp(20px,3vw,36px) 16px;border-radius:30px}
+.section-intro{margin-bottom:clamp(16px,2vw,22px)}
+h2,h3{text-wrap:balance}
+h2{font-size:clamp(29px,4vw,45px);letter-spacing:-.045em}
+.section-intro p,footer p{color:var(--muted);margin-top:7px}
+.help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,24px);margin-top:20px}
+.help-grid>div{display:flex;flex-direction:column;min-width:0}
+.help-grid .button{width:100%;justify-content:center;text-align:center;margin-top:auto}
+
+/* Set panel colors through custom properties consumed by the shared card styles. */
+.pink{--fill:#fff0f8;--border:#d2a5c0}
+.blue{--fill:#eef7ff;--border:#a4bed4}
+.lilac{--fill:#f6efff;--border:#c0a6d9}
+.region{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.region span{display:inline-grid;place-items:center;background:#fff;border-radius:50%;width:30px;height:30px;color:var(--purple);font-size:19px;margin-right:6px}
+h3{font-size:24px;letter-spacing:-.025em}
+.help p{color:var(--muted);margin:10px 0 17px}
+
+.help{border-radius:30px;background:#fff0f8;border:1px solid #d2a5c0;padding:var(--panel-padding)}
+@media(max-width:840px){
+  .help-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .help-grid>div+div{padding-top:16px;border-top:1px solid #d2a5c0}
+}
+footer{padding-block:27px;flex-wrap:wrap}
+footer p{font-size:15px;margin:0}
+@media(max-width:900px){.hero-inner{padding-block:42px}.shell{width:calc(100% - 40px)}}
+@media(max-width:720px){
+  .shell{width:calc(100% - 28px)}
+  .masthead{align-items:center;flex-direction:column;gap:6px;padding:12px 4px 8px}
+  .brand{font-size:19px}
+  nav{justify-content:center;gap:0 16px;font-size:15px}
+  .hero-inner{grid-template-columns:minmax(0,1fr);min-height:0;padding:30px 4px;gap:26px}
+  h1{font-size:clamp(36px,8.5vw,56px)}
+  .hero-art{width:min(82%,280px);margin-inline:auto}
+  .hero,.directory .section-intro{background-size:auto,288px 172.8px,auto}
+  .hero-copy{text-align:center}
+  .hero-copy>p:not(.eyebrow){font-size:17px;margin:15px auto 20px}
+  footer{justify-content:center;text-align:center;gap:10px}
+  footer p{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.breed-story p,.breed-companions ul,.profile dd,.feature-copy>p{color:var(--muted)}
+.breed-story a{margin-top:2px}
+.breed-companions strong{color:var(--ink)}
+/* Style the description list of facts within each rescue profile. */
+.profile{width:100%;border-top:1px solid var(--border);padding-top:12px;margin:0 0 16px}
+.profile dt{font-weight:700}
+.profile dd{margin:3px 0 12px}
+.profile dd:last-child{margin-bottom:0}
+
+/* Portrait and text order alternates on wider screens. */
+/* Share the two-column card layout across the breed and rescue sections. */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;padding:var(--panel-padding);border:1px solid var(--border);border-radius:30px;background:var(--fill)}
+.breed-feature{--border:#c0a6d9;--fill:#f6efff;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(22px,4vw,50px)}
+.breed-feature .feature-photo img{aspect-ratio:16/10}
+.breed-companions{grid-column:1/-1;border-top:1px solid var(--border);padding-top:20px}
+.breed-companions h3{font-size:clamp(22px,2.4vw,28px)}
+.breed-companions ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:12px 0 0}
+.breed-companions li{padding:12px 15px;background:#fffafd;border-radius:14px}
+.breed-companions li p{margin-top:4px}
+/* Place photos on the right for the breed card and alternating rescue cards. */
+.breed-feature .feature-photo,.rescue-feature:nth-child(even) .feature-photo{grid-column:2;grid-row:1}
+.breed-feature .feature-copy,.rescue-feature:nth-child(even) .feature-copy{grid-column:1;grid-row:1}
+.feature-photo{margin:0;overflow:hidden;border-radius:21px;background:#f3dcef}
+.feature-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.feature-copy>h3{font-size:clamp(24px,3vw,35px)}
+.feature-copy>p{margin:11px 0 16px}
+.rescue-features{display:grid;gap:clamp(14px,2vw,22px)}
+.profile dd{max-width:55ch}
+.profile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.profile-links .button{justify-content:center;text-align:center;line-height:1.25}
+.profile-links .button,.help .button,.breed-story .button{font-size:15px;padding:8px 14px;border:1px solid var(--purple);gap:8px}
+.photo-note{color:var(--muted);font-size:14px;margin-top:13px}
+@media(max-width:720px){
+  .feature{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px;border-radius:24px}
+  .feature .feature-photo,.feature .feature-copy,.rescue-feature:nth-child(even) .feature-photo,.rescue-feature:nth-child(even) .feature-copy{grid-column:auto;grid-row:auto}
+  .feature-photo img{aspect-ratio:3/2}
+  .breed-companions ul{grid-template-columns:minmax(0,1fr);gap:8px}
+  .profile-links{display:grid;grid-template-columns:minmax(0,1fr)}
+  .breed-story .button{display:flex;width:fit-content;justify-content:center;text-align:center;margin-inline:auto}
+}
+/* Keep the skip link offscreen until it receives keyboard focus. */
+.skip-link{position:absolute;z-index:2;inset:8px auto auto 8px;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.link-arrow{display:inline-block;width:.45em;height:.45em;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);flex:none}
+
+.help-grid h3{display:flex;align-items:center;gap:8px}
+.help-icon{color:var(--purple);flex:none}
+
+main{overflow-x:clip}
+section[id]{scroll-margin-top:14px}
+/* Apply scroll-triggered animations only when the user allows motion. */
+@media(prefers-reduced-motion:no-preference){
+  .button,nav a{transition:background-color 180ms ease,color 180ms ease}
+  .section-arriving{animation:section-arrive 740ms cubic-bezier(.2,.65,.3,1) both}
+  .slide-from-left{--slide-start:-64px}
+  .slide-from-right{--slide-start:64px}
+  @media(max-width:720px){
+    .slide-from-left{--slide-start:-28px}
+    .slide-from-right{--slide-start:28px}
+  }
+}
+@keyframes section-arrive{
+  from{opacity:.64;transform:translateX(var(--slide-start,0px))}
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* Position the decorative paw with a reusable SVG mask and a card-specific color. */
+.paw-edge{position:relative}
+.paw-edge::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-7px;
+  width:clamp(43.68px,5.04vw,60.48px);
+  aspect-ratio:1;
+  background:var(--paw-color);
+  mask:url("paw.svg") center / contain no-repeat;
+  pointer-events:none;
+}
+.paw-left::before{left:clamp(-18px,-1.4vw,-10px);transform:rotate(-20deg);transform-origin:top left}
+.paw-right::before{right:clamp(-18px,-1.4vw,-10px);transform:rotate(20deg);transform-origin:top right}
+.paw-plum{--paw-color:#823b88}
+.paw-pink{--paw-color:#bd5687}
+.paw-blue{--paw-color:#487ca8}
